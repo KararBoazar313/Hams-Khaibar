@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0dba9"/><stop offset="1" stop-color="#a98a55"/></linearGradient></defs><rect x="5" y="5" width="118" height="118" rx="34" fill="#071e19" stroke="url(#g)" stroke-width="3"/><path d="M35 88V39h10v20h28V39h10v49H73V69H45v19z" fill="url(#g)"/><path d="M96 35c-5-8-16-9-21-2" fill="none" stroke="#d8bf8b" stroke-width="3" stroke-linecap="round"/><circle cx="94" cy="33" r="3" fill="#d8bf8b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Hams Khaibar HK monogram">
+  <defs>
+    <linearGradient id="gold" x1="18" y1="12" x2="110" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4e3b8"/>
+      <stop offset=".48" stop-color="#d8bf8b"/>
+      <stop offset="1" stop-color="#9d7844"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#103c30"/><stop offset="1" stop-color="#061a15"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="118" height="118" rx="31" fill="url(#green)" stroke="url(#gold)" stroke-width="2.6"/>
+  <path d="M34 91V36M34 63H78M78 36V91" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M91 39C82 46 72 52 61 59L45 70C40 74 40 82 47 85C53 88 61 85 67 80L88 62C93 58 99 59 101 64C103 69 98 75 92 79" fill="none" stroke="#f4e3b8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 32L94 26" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="91" cy="94" r="3.2" fill="#d8bf8b"/>
+</svg>
