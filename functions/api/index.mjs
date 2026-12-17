@@ -39,6 +39,7 @@ const routes=async(req)=>{
  if(method==="POST"&&!await limit(ip,20,60))return json({error:"تمهل قليلاً ثم حاول مجدداً."},429);
  if(path==="owners/register"&&method==="POST"){
   const x=await body(req);if(!x||typeof x.display_name!=="string"||x.display_name.trim().length<2||x.display_name.length>80||typeof x.passcode!=="string"||x.passcode.length<8||x.passcode.length>128)return json({error:"أدخل اسماً ورمزاً من 8 أحرف على الأقل."},400);
+  const existing=await pool.query("SELECT 1 FROM owners LIMIT 1");if(existing.rowCount)return json({error:"حساب صاحب الموقع موجود مسبقاً. استخدم تسجيل الدخول."},409);
   const salt=randomBytes(16), derived=await scrypt(x.passcode,salt,64), stored="scrypt$"+salt.toString("hex")+"$"+Buffer.from(derived).toString("hex");
   const r=await pool.query("INSERT INTO owners(display_name,owner_code_hash) VALUES($1,$2) RETURNING id,display_name",[x.display_name.trim(),stored]);
   const expires=Math.floor(Date.now()/1000)+604800, token=signed(r.rows[0].id,expires);
@@ -65,6 +66,11 @@ const routes=async(req)=>{
  if(path==="owner/links"&&method==="GET"){
   const oid=await ownerId(req);if(!oid)return json({error:"سجّل الدخول أولاً."},401);
   const r=await pool.query("SELECT id,slug,display_name,template_key,created_at FROM public_links WHERE owner_id=$1 ORDER BY created_at DESC",[oid]);return json({links:r.rows});
+ }
+ if(path.startsWith("links/")&&method==="GET"){
+  const slug=path.slice(6);if(!slugOk(slug))return json({error:"الرابط غير صالح."},400);
+  const r=await pool.query("SELECT slug,display_name FROM public_links WHERE slug=$1 AND active=true",[slug]);if(!r.rowCount)return json({error:"الرابط غير موجود."},404);
+  return json({link:r.rows[0]});
  }
  if(path==="messages"&&method==="POST"){
   const x=await body(req);if(!x||!slugOk(x.slug)||!textOk(x.body))return json({error:"الرسالة غير صالحة."},400);
