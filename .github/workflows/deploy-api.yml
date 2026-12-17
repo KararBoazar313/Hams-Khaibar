@@ -1,0 +1,26 @@
+name: Deploy Hams Khaibar API
+on:
+  push:
+    branches: [main]
+    paths:
+      - "functions/api/**"
+      - "package.json"
+      - ".github/workflows/deploy-api.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global neon
+      - name: Deploy API to Neon Functions
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+        run: |
+          test -n "$NEON_API_KEY" || (echo "Missing repository secret NEON_API_KEY" && exit 1)
+          neon functions deploy hamsapi --src functions/api/index.mjs --project-id restless-silence-04979029 --branch br-round-moon-bg65eiea --wait
