@@ -17,10 +17,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm install
       - run: npm install --global neon
       - name: Deploy API to Neon Functions
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          HAMS_SESSION_SECRET: ${{ secrets.HAMS_SESSION_SECRET }}
         run: |
           test -n "$NEON_API_KEY" || (echo "Missing repository secret NEON_API_KEY" && exit 1)
-          neon functions deploy hamsapi --src functions/api/index.mjs --project-id restless-silence-04979029 --branch br-round-moon-bg65eiea --wait
+          test -n "$HAMS_SESSION_SECRET" || (echo "Missing repository secret HAMS_SESSION_SECRET" && exit 1)
+          neon functions deploy hamsapi --src functions/api/index.mjs --project-id restless-silence-04979029 --branch br-round-moon-bg65eiea --env "HAMS_SESSION_SECRET=$HAMS_SESSION_SECRET" --wait
